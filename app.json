@@ -3,7 +3,8 @@
     "name": "HealthMonitor",
     "slug": "healthmonitor",
     "plugins": [
-      "expo-router"
+      "expo-router",
+      "expo-secure-store"
     ],
     "scheme": "healthmonitor",
     "version": "1.0.0",

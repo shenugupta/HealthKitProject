@@ -1,18 +1,33 @@
 
+import { Platform } from 'react-native';
 import * as SecureStore from 'expo-secure-store';
 
-const ACCESS_TOKEN_KEY = 'healthmonitor_access_token';
+const WEB_PREFIX = 'healthmonitor_';
 
-export const secureStorage = {
-  async getAccessToken(): Promise<string | null> {
-    return SecureStore.getItemAsync(ACCESS_TOKEN_KEY);
-  },
+export async function saveAccessToken(token: string): Promise<void> {
+  if (Platform.OS === 'web') {
+    localStorage.setItem(`${WEB_PREFIX}access_token`, token);
+    return;
+  }
 
-  async saveAccessToken(token: string): Promise<void> {
-    await SecureStore.setItemAsync(ACCESS_TOKEN_KEY, token);
-  },
+  await SecureStore.setItemAsync('access_token', token);
+}
 
-  async clearAccessToken(): Promise<void> {
-    await SecureStore.deleteItemAsync(ACCESS_TOKEN_KEY);
-  },
-};
+export async function getAccessToken(): Promise<string | null> {
+  if (Platform.OS === 'web') {
+    return localStorage.getItem(`${WEB_PREFIX}access_token`);
+  }
+
+  return SecureStore.getItemAsync('access_token');
+}
+
+
+export async function clearAccessToken(): Promise<void> {
+    if (Platform.OS === 'web') {
+      localStorage.removeItem('healthmonitor_access_token');
+      return;
+    }
+  
+    await SecureStore.deleteItemAsync('access_token');
+  }
+  
