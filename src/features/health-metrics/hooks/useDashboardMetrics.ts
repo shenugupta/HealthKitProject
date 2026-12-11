@@ -1,12 +1,12 @@
 
 import { useMemo } from 'react';
 
-import { mockMetrics, metricOrder } from '../data/mockMetrics';
+import { mockMetrics, metricOrder } from '../../dashboard/data/mockMetrics';
 
 import type {
   HealthMetric,
   HealthMetricType,
-} from '@/features/health-metrics/types/healthMetric';
+} from '@/features/health-metrics/types/healthMetric.types';
 
 import { metricDefinitions } from '@/features/health-metrics/data/metricDefinitions';
 
@@ -17,14 +17,14 @@ export function useDashboardMetrics() {
     > = {};
 
     for (const metric of mockMetrics) {
-      const existing = latestMetrics[metric.type];
+      const existing = latestMetrics[metric.id];
 
       if (
         !existing ||
         new Date(metric.recordedAt).getTime() >
           new Date(existing.recordedAt).getTime()
       ) {
-        latestMetrics[metric.type] = metric;
+        latestMetrics[metric.id] = metric;
       }
     }
 

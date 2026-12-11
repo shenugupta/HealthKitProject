@@ -4,6 +4,7 @@ import { mockMetrics } from '../data/mockMetrics';
 
 export function useDashboardMetrics() {
   const metrics = useMemo(() => {
+    console.log('shenu gupta mock metrices',mockMetrics)
     return mockMetrics;
   }, []);
 
@@ -11,14 +12,14 @@ export function useDashboardMetrics() {
     const latestByType = new Map<string, (typeof metrics)[number]>();
 
     metrics.forEach((metric) => {
-      const existing = latestByType.get(metric.type);
+      const existing = latestByType.get(metric.id);
 
       if (
         !existing ||
         new Date(metric.recordedAt).getTime() >
           new Date(existing.recordedAt).getTime()
       ) {
-        latestByType.set(metric.type, metric);
+        latestByType.set(metric.id, metric);
       }
     });
 

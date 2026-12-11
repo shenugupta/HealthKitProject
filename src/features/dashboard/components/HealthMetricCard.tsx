@@ -12,7 +12,7 @@ import { Colors } from '@/theme/Colors';
 import type {
     HealthMetric,
     HealthMetricType,
-} from '@/features/health-metrics/types/healthMetric';
+} from '@/features/health-metrics/types/healthMetric.types';
 
 interface HealthMetricCardProps {
   type: HealthMetricType;

@@ -2,7 +2,7 @@
 import type {
     HealthMetric,
     HealthMetricType,
-  } from '@/features/health-metrics/types/healthMetric';
+  } from '@/features/health-metrics/types/healthMetric.types';
   
   export const mockMetrics: HealthMetric[] = [
     {

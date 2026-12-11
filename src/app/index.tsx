@@ -23,7 +23,7 @@ import { useDashboardMetrics } from '@/features/dashboard/hooks/useDashboardMetr
 import type {
   HealthMetric,
   HealthMetricType,
-} from '@/features/health-metrics/types/healthMetric';
+} from '@/features/health-metrics/types/healthMetric.types';
 
 import { Colors } from '@/theme/Colors';
 
@@ -39,6 +39,8 @@ export default function DashboardScreen() {
     hasMeasurements,
   } = useDashboardMetrics();
 
+  console.log('dashboard metrices',metrics)
+
   const isWideScreen = width >= 768;
 
   const openMetric = (type: HealthMetricType) => {
@@ -49,7 +51,7 @@ export default function DashboardScreen() {
   };
 
   const openMeasurement = (metric: HealthMetric) => {
-    openMetric(metric.type);
+    openMetric(metric.id);
   };
 
   const handleAddMeasurement = () => {
@@ -83,7 +85,7 @@ export default function DashboardScreen() {
         </View>
       </View>
 
-      {hasMeasurements ? (
+      {!hasMeasurements ? (
         <View
           style={[
             styles.metricsGrid,
@@ -92,11 +94,11 @@ export default function DashboardScreen() {
         >
           {metrics.map((item) => (
             <HealthMetricCard
-              key={item.type}
-              type={item.type}
-              title={item.definition.title}
-              metric={item.metric}
-              onPress={() => openMetric(item.type)}
+              key={item.id}
+              type={item.id}
+              title={item.title}
+              metric={item}
+              onPress={() => openMetric(item.id)}
             />
           ))}
         </View>
