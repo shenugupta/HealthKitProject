@@ -1,6 +1,6 @@
 
-import { ActivityIndicator, View, StyleSheet } from 'react-native';
-import { colors } from '@/theme/colors';
+import { colors } from '@/theme/Colors';
+import { ActivityIndicator, StyleSheet, View } from 'react-native';
 
 export default function Loading() {
   return (

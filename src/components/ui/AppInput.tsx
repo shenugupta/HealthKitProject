@@ -1,14 +1,14 @@
 
 import {
-    TextInput,
     StyleSheet,
-    View,
     Text,
+    TextInput,
     TextInputProps,
-  } from 'react-native';
+    View,
+} from 'react-native';
   
-  import { colors } from '@/theme/colors';
-  import { spacing } from '@/theme/spacing';
+  import { Colors } from '@/theme/Colors';
+import { spacing } from '@/theme/spacing';
   
   interface AppInputProps extends TextInputProps {
     label: string;
@@ -50,25 +50,25 @@ import {
       fontSize: 14,
       fontWeight: '600',
       marginBottom: spacing.two,
-      color: colors.text,
+      color: Colors.text,
     },
   
     input: {
       minHeight: 48,
       borderWidth: 1,
-      borderColor: colors.border,
+      borderColor: Colors.border,
       borderRadius: 8,
       paddingHorizontal: spacing.three,
       fontSize: 16,
-      color: colors.text,
+      color: Colors.text,
     },
   
     errorInput: {
-      borderColor: colors.error,
+      borderColor: Colors.error,
     },
   
     errorText: {
-      color: colors.error,
+      color: Colors.error,
       marginTop: spacing.one,
       fontSize: 12,
     },

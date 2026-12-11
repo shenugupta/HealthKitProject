@@ -1,24 +1,32 @@
 
-import { useEffect } from 'react';
-import { Stack } from 'expo-router';
+import { Tabs } from 'expo-router';
 
-import { useAuthStore } from '@/features/authentication/stores/authStore';
-
-export default function RootLayout() {
-  const initializeAuth = useAuthStore(
-    (state) => state.initializeAuth,
-  );
-
-  useEffect(() => {
-    void initializeAuth();
-  }, [initializeAuth]);
-
+export default function TabLayout() {
   return (
-    <Stack screenOptions={{ headerShown: false }}>
-      <Stack.Screen name="index" />
-      <Stack.Screen name="(auth)" />
-      <Stack.Screen name="(tabs)" />
-      <Stack.Screen name="explore" />
-    </Stack>
+    <Tabs>
+      <Tabs.Screen
+        name="index"
+        options={{
+          title: 'Dashboard',
+          headerShown: false,
+        }}
+      />
+
+      <Tabs.Screen
+        name="history"
+        options={{
+          title: 'History',
+          headerShown: false,
+        }}
+      />
+
+      <Tabs.Screen
+        name="profile"
+        options={{
+          title: 'Profile',
+          headerShown: false,
+        }}
+      />
+    </Tabs>
   );
 }

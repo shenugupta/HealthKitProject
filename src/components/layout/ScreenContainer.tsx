@@ -1,13 +1,13 @@
 
 import {
-    View,
-    StyleSheet,
     SafeAreaView,
+    StyleSheet,
+    View,
     ViewProps,
-  } from 'react-native';
+} from 'react-native';
   
-  import { colors } from '@/theme/colors';
-  import { spacing } from '@/theme/spacing';
+  import { colors } from '@/theme/Colors';
+import { spacing } from '@/theme/spacing';
   
   interface ScreenContainerProps extends ViewProps {
     children: React.ReactNode;
