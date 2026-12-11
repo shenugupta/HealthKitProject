@@ -1,45 +1,67 @@
 
 import { useMemo } from 'react';
+
 import { mockMetrics } from '../data/mockMetrics';
+import { useMeasurementsStore } from '@/features/health-metrics/store/useMeasurementsStore';
 
 export function useDashboardMetrics() {
+  // Subscribe to Zustand: dashboard updates automatically when a reading is added.
+  const measurements = useMeasurementsStore(
+    (state) => state.measurements,
+  );
+
+  // Update dashboard summary cards using the latest saved readings.
   const metrics = useMemo(() => {
-    console.log('shenu gupta mock metrices',mockMetrics)
-    return mockMetrics;
-  }, []);
+    return mockMetrics.map((metric) => {
+      const latestMeasurement = measurements
+        .filter((item) => item.type === metric.id)
+        .sort(
+          (a, b) =>
+            new Date(b.recordedAt).getTime() -
+            new Date(a.recordedAt).getTime(),
+        )[0];
 
-  const latestMetrics = useMemo(() => {
-    const latestByType = new Map<string, (typeof metrics)[number]>();
-
-    metrics.forEach((metric) => {
-      const existing = latestByType.get(metric.id);
-
-      if (
-        !existing ||
-        new Date(metric.recordedAt).getTime() >
-          new Date(existing.recordedAt).getTime()
-      ) {
-        latestByType.set(metric.id, metric);
+      if (!latestMeasurement) {
+        return metric;
       }
+
+      const displayValue =
+        metric.id === 'blood-pressure' &&
+        latestMeasurement.secondaryValue !== undefined
+          ? `${latestMeasurement.value}/${latestMeasurement.secondaryValue}`
+          : String(latestMeasurement.value);
+
+      return {
+        ...metric,
+        value: displayValue,
+        recordedAt: latestMeasurement.recordedAt,
+        history: [
+          ...metric.history,
+          latestMeasurement.value,
+        ],
+        historyLabels: [
+          ...metric.historyLabels,
+          new Date(latestMeasurement.recordedAt).toLocaleDateString(),
+        ],
+      };
     });
+  }, [measurements]);
 
-    return Array.from(latestByType.values());
-  }, [metrics]);
-
+  // Show actual saved readings, newest first.
   const recentMeasurements = useMemo(() => {
-    return [...metrics]
+    return [...measurements]
       .sort(
         (a, b) =>
           new Date(b.recordedAt).getTime() -
           new Date(a.recordedAt).getTime(),
       )
       .slice(0, 5);
-  }, [metrics]);
+  }, [measurements]);
 
   return {
     metrics,
-    latestMetrics,
+    latestMetrics: metrics,
     recentMeasurements,
-    totalMeasurements: metrics.length,
+    totalMeasurements: measurements.length,
   };
 }

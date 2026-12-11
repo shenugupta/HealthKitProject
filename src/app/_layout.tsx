@@ -1,32 +1,23 @@
 
-import { Tabs } from 'expo-router';
+import { Stack } from 'expo-router';
 
-export default function TabLayout() {
+export default function RootLayout() {
   return (
-    <Tabs>
-      <Tabs.Screen
-        name="index"
+    <Stack>
+      <Stack.Screen
+        name="(tabs)"
         options={{
-          title: 'Dashboard',
           headerShown: false,
         }}
       />
 
-      <Tabs.Screen
-        name="history"
+      <Stack.Screen
+        name="measurements/add"
         options={{
-          title: 'History',
-          headerShown: false,
+          title: 'Add Measurement',
+          presentation: 'card',
         }}
       />
-
-      <Tabs.Screen
-        name="profile"
-        options={{
-          title: 'Profile',
-          headerShown: false,
-        }}
-      />
-    </Tabs>
+    </Stack>
   );
 }

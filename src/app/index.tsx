@@ -55,7 +55,7 @@ export default function DashboardScreen() {
   };
 
   const handleAddMeasurement = () => {
-    router.push('/measurements/add' as never);
+    router.push('/measurements/add');
   };
 
   return (
