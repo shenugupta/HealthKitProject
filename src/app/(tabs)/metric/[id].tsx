@@ -34,8 +34,10 @@ const periods: { label: string; value: MetricPeriod }[] = [
 ];
 
 export default function MetricDetailScreen() {
+  console.log('metric detail page loaded')
   const router = useRouter();
   const { type } = useLocalSearchParams<{ type: string }>();
+  console.log('route params',type)
 
   const [period, setPeriod] = useState<MetricPeriod>('day');
 

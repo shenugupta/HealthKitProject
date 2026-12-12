@@ -31,10 +31,10 @@ export default function TabsLayout() {
       options={{ title: 'Profile' }}
     />
   
-    <Tabs.Screen
+    {/* <Tabs.Screen
       name="metric/[type]"
       options={{ href: null }}
-    />
+    /> */}
   </Tabs>
   );
 }

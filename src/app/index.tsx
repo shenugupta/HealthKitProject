@@ -43,15 +43,16 @@ export default function DashboardScreen() {
 
   const isWideScreen = width >= 768;
 
-  const openMetric = (type: HealthMetricType) => {
+  const openMetric = (id: HealthMetricType) => {
+    console.log('metric push called',id)
     router.push({
-      pathname: '/metrics/[type]',
-      params: { type },
-    } as never);
+      pathname: '/metric/health',
+      params: { id: id },
+    })
   };
 
   const openMeasurement = (metric: HealthMetric) => {
-    openMetric(metric.id);
+    openMetric(metric);
   };
 
   const handleAddMeasurement = () => {

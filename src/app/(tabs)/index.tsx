@@ -78,12 +78,14 @@ export default function DashboardScreen() {
             <HealthMetricCard
               key={metric.id}
               metric={metric}
-              onPress={() =>
+              onPress={() => {
+                console.log('Metric card pressed:666', metric);
+              
                 router.push({
-                  pathname: '/metric/[type]',
-                  params: { type: metric.id },
-                })
-              }
+                  pathname: '/metric/[id]',
+                  params: { id: metric.id },
+                });
+              }}
             />
           ))}
         </View>

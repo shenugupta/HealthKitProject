@@ -41,11 +41,13 @@ export function HealthMetricCard({
   metric,
   onPress,
 }: HealthMetricCardProps) {
+
+    console.log('HealthMetricCard called')
   const color = metricColors[type];
 
   const value = metric
     ? type === 'blood_pressure'
-      ? `${metric.systolic}/${metric.diastolic}`
+      ? `${metric.title}/${metric.title}`
       : metric.value.toString()
     : '--';
 
